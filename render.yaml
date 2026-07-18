@@ -21,7 +21,7 @@ services:
     name: columba-n8n
     runtime: image
     image:
-      url: docker.io/n8nio/n8n:latest
+      url: docker.n8n.io/n8nio/n8n:latest
     plan: free
     envVars:
       - key: DB_TYPE
@@ -39,8 +39,6 @@ services:
 
       - key: N8N_PROTOCOL
         value: https
-      - key: N8N_PORT
-        value: "10000"
       - key: N8N_HOST
         fromService: { type: web, name: columba-n8n, property: host }
       - key: WEBHOOK_URL
